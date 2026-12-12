@@ -1,0 +1,47 @@
+/* Ops Board look: only applies to notes with  cssclasses: [ops]  (built by ~/projects/obsidian-ops-board). Catppuccin Mocha. */
+.ops {
+  --ops-bg: #181825; --ops-card: #1e1e2e; --ops-line: #313244; --ops-sub: #a6adc8;
+  --file-line-width: 1500px;  /* dashboard uses the full window, not the narrow reading column */
+  --c-peach: 250,179,135; --c-blue: 137,180,250; --c-green: 166,227,161; --c-mauve: 203,166,247; --c-yellow: 249,226,175; --c-red: 243,139,168; --c-gray: 108,112,134;
+}
+.ops h1 { font-size: 2.1em; letter-spacing: .5px; background: linear-gradient(90deg,#cba6f7,#89b4fa,#94e2d5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ops h2 { font-size: .8em; text-transform: uppercase; letter-spacing: 2px; color: var(--ops-sub); border-bottom: 1px solid var(--ops-line); padding-bottom: 4px; margin-top: 1.6em; }
+
+/* containers: no box, just a grid */
+.ops .callout[data-callout="tiles"], .ops .callout[data-callout="cards"] { background: none; border: 0; padding: 0; box-shadow: none; mix-blend-mode: normal; }
+.ops .callout[data-callout="tiles"] > .callout-title, .ops .callout[data-callout="cards"] > .callout-title { display: none; }
+.ops .callout[data-callout="tiles"] > .callout-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.ops .callout[data-callout="cards"] > .callout-content { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ops .callout[data-callout="tiles"] > .callout-content > .callout, .ops .callout[data-callout="cards"] > .callout-content > .callout { margin: 0; }
+
+/* tiles and cards share the glow box; color comes from the callout name */
+.ops .callout[data-callout^="tile-"], .ops .callout[data-callout^="card-"] {
+  --rgb: var(--c-mauve);
+  background: linear-gradient(160deg, rgba(var(--rgb),.13), var(--ops-card) 55%);
+  border: 1px solid rgba(var(--rgb),.35); border-left: 4px solid rgb(var(--rgb)); border-radius: 14px;  /* the bar carries the area color; text stays text-colored (dataviz rule) */ mix-blend-mode: normal;
+  box-shadow: 0 0 18px rgba(var(--rgb),.10), inset 0 1px 0 rgba(255,255,255,.04);
+  transition: transform .15s, box-shadow .15s;
+}
+.ops .callout[data-callout^="tile-"]:hover, .ops .callout[data-callout^="card-"]:hover { transform: translateY(-2px); box-shadow: 0 0 26px rgba(var(--rgb),.28); }
+/* same weight as the base rule above and later in the file, so these win */
+.ops .callout[data-callout$="-peach"] { --rgb: var(--c-peach); }
+.ops .callout[data-callout$="-blue"] { --rgb: var(--c-blue); }
+.ops .callout[data-callout$="-green"] { --rgb: var(--c-green); }
+.ops .callout[data-callout$="-mauve"] { --rgb: var(--c-mauve); }
+.ops .callout[data-callout$="-yellow"] { --rgb: var(--c-yellow); }
+.ops .callout[data-callout$="-red"] { --rgb: var(--c-red); }
+.ops .callout[data-callout$="-gray"] { --rgb: var(--c-gray); }
+.ops .callout[data-callout^="tile-"] .callout-icon, .ops .callout[data-callout^="card-"] .callout-icon { display: none; }
+.ops .callout[data-callout^="tile-"] .callout-title, .ops .callout[data-callout^="card-"] .callout-title { color: var(--ops-sub); font-size: .85em; }
+.ops .callout[data-callout^="card-"] .callout-title { color: var(--text-normal); font-size: .95em; font-weight: 600; }
+.ops .callout[data-callout^="tile-"] .callout-content p:first-child { font-size: 2.1em; font-weight: 700; line-height: 1.1; margin: .2em 0; color: var(--text-normal); }
+.ops .callout[data-callout^="tile-"] .callout-content p:last-child, .ops .callout[data-callout^="card-"] .callout-content { font-size: .85em; color: var(--ops-sub); }
+
+/* this week banner */
+.ops .callout[data-callout="week"] { --callout-color: 203,166,247; --callout-icon: lucide-target; background: linear-gradient(90deg, rgba(203,166,247,.16), rgba(137,180,250,.06)); border: 1px solid rgba(203,166,247,.4); border-radius: 14px; }
+.ops .internal-embed[src$=".canvas"] { border-radius: 14px; overflow: hidden; border: 1px solid var(--ops-line); }
+/* the page has its own big title; hide the file-name title and the properties box */
+.ops .inline-title { display: none; }
+.ops .mod-header .metadata-container { display: none !important; }  /* the theme forces it visible */
+.ops .internal-embed[src$=".canvas"] .canvas-embed, .ops .canvas-embed { height: 620px; }
+@media (prefers-reduced-motion: reduce) { .ops .callout { transition: none !important; transform: none !important; } }

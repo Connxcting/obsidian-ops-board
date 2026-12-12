@@ -1,0 +1,17 @@
+# Copy to config.toml and point it at your own vault. Relative paths are relative to this file.
+vault  = "demo/vault"
+output = "Ops Board.md"                 # note to write, inside the vault
+journal = "demo/journal.md"             # optional: any markdown file with a trades table
+store   = "demo/store.json"             # optional: JSON file or http(s) URL with revenue_7d, orders, products
+canvases = []                           # optional: .canvas files to validate on every run
+
+[notes]                                 # paths inside the vault; leave any out to show "not checked"
+applications = "Application Tracker.md" # table: Job | Employer | Pay | Status | Follow up
+deadlines    = "Deadlines.md"           # table: Date | Item | ...
+focus        = "Focus.md"               # first callout with a numbered list
+
+[study]                                 # optional: count daily notes that mention a keyword
+name = "Cert study"
+keyword = "#study"
+start = 2026-01-05
+daily_folder = "Daily"
